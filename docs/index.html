@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AQI Forecaster</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff;
+  --ink: #191919; --ink-2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --s-actual: #257de0; --s-model: #f47230; --s-persist: #00b894;
+  --good-text: #006c10;
+  --c-good: #0aac23; --c-sat: #84b84c; --c-mod: #fbb315; --c-poor: #f18a59; --c-vpoor: #dc3c3d; --c-sev: #8e1b3a;
+  --chip-ink: #ffffff; --chip-ink-dark: #0b0b0b;
+  --accent: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919;
+    --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --s-actual: #338ced; --s-model: #e76624; --s-persist: #00a888;
+    --good-text: #53c556; --accent: #338ced;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919;
+  --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+  --border: rgba(255,255,255,0.10);
+  --s-actual: #338ced; --s-model: #e76624; --s-persist: #00a888;
+  --good-text: #53c556; --accent: #338ced;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--ink-2); }
+header .team { font-size: 13px; margin-top: 6px; }
+a { color: var(--accent); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 24px 0 18px; }
+.ctl label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+select { font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink); min-width: 220px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink-2); padding: 8px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 600; }
+.chk { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); cursor: pointer; padding-bottom: 8px; }
+.chk input { width: 16px; height: 16px; accent-color: var(--s-persist); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); margin: 0 0 10px; font-weight: 600; }
+
+.hero .when { font-size: 13px; color: var(--ink-2); }
+.hero .num { font-size: 64px; font-weight: 700; line-height: 1.05; margin: 6px 0 8px; letter-spacing: -0.02em; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--chip-ink); }
+.chip .ico { font-size: 12px; }
+.hero .today { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.hero .today b { color: var(--ink); }
+.probs { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+.probs h3 { font-size: 13px; margin: 0 0 2px; font-weight: 600; }
+.probs .sub { font-size: 12px; color: var(--ink-2); margin: 0 0 10px; }
+.prow { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 5px; }
+.prow .bar { height: 10px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.prow .bar i { display: block; height: 100%; border-radius: 4px; }
+.prow .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .k { font-size: 12px; color: var(--ink-2); }
+.tile .v { font-size: 26px; font-weight: 700; margin-top: 2px; }
+.tile .d { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.tile .d.up { color: var(--good-text); font-weight: 600; }
+
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; margin-bottom: 6px; }
+.chart-head .t { font-size: 16px; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 16px; height: 2px; border-radius: 1px; }
+.chart { position: relative; width: 100%; height: 360px; }
+.chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.chart .tick { font-size: 11px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart .band { font-size: 10px; fill: var(--ink-2); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 8px 10px; font-size: 12px; min-width: 150px; z-index: 2; }
+.tip .dt { color: var(--ink-2); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; }
+.tip .r i { width: 12px; height: 2px; border-radius: 1px; }
+.tip .r b { font-size: 14px; min-width: 30px; font-variant-numeric: tabular-nums; }
+.tip .r span { color: var(--ink-2); }
+.note { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+
+details { margin-top: 14px; }
+summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+.tbl-wrap { max-height: 320px; overflow: auto; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 600; }
+
+footer { margin-top: 28px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--border); padding-top: 16px; }
+footer .overall { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 8px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Next-Day AQI Forecaster</h1>
+    <p>A gradient-boosting model trained on a decade of CPCB daily bulletins, forecasting tomorrow's air quality for 51 Indian cities.</p>
+    <p class="team">Rohan Yaski · Nirugonda Havish Goud · Adamya Vaid. Essentials of Data Science (CS5113), Mahindra University ·
+      <a href="https://github.com/rohanyaski/EDS-AQI-Forecasting">Code &amp; report on GitHub</a></p>
+  </header>
+
+  <div class="controls">
+    <div class="ctl"><label for="city">City</label><select id="city"></select></div>
+    <div class="ctl"><label>Chart window</label>
+      <div class="seg" id="range" role="group" aria-label="Chart window">
+        <button data-days="90">Last 90 days</button>
+        <button data-days="180">Last 6 months</button>
+        <button data-days="0">Full test period</button>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="persist"> Show persistence baseline (tomorrow = today)</label>
+  </div>
+
+  <div class="grid">
+    <div class="card hero" aria-live="polite">
+      <h2>Next-day forecast</h2>
+      <div class="when" id="when"></div>
+      <div class="num" id="pred"></div>
+      <div id="cat"></div>
+      <div class="today" id="today"></div>
+      <div class="probs">
+        <h3>Chance of each category</h3>
+        <p class="sub">Class-balanced classifier, which is better at flagging dangerous days</p>
+        <div id="probs"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="tiles" id="tiles"></div>
+      <div class="card">
+        <div class="chart-head">
+          <div class="t" id="ctitle"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Actual vs forecast AQI"></svg><div class="tip" id="tip" hidden></div></div>
+        <p class="note">Every point is a genuine out-of-sample forecast. The model was trained only on data up to 31 Dec 2024 and never saw these days. Dashed lines mark the CPCB category boundaries.</p>
+        <details><summary>Show data table</summary><div class="tbl-wrap"><table id="tbl"></table></div></details>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="overall" id="overall"></div>
+    Data: Central Pollution Control Board daily AQI bulletins, parsed by UrbanEmissions.info. Test period 1 Jan 2025 – 25 Oct 2026.
+    Model: HistGradientBoosting with 20 features (lags, rolling means, calendar, city, pollutant flags, national-average AQI).
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.AQI_DATA;
+  const CATS = [
+    { name: "Good", max: 50, v: "--c-good", ink: "light" },
+    { name: "Satisfactory", max: 100, v: "--c-sat", ink: "dark" },
+    { name: "Moderate", max: 200, v: "--c-mod", ink: "dark" },
+    { name: "Poor", max: 300, v: "--c-poor", ink: "dark" },
+    { name: "Very Poor", max: 400, v: "--c-vpoor", ink: "light" },
+    { name: "Severe", max: 500, v: "--c-sev", ink: "light" },
+  ];
+  const ICON = { Good: "●", Satisfactory: "●", Moderate: "▲", Poor: "▲", "Very Poor": "◆", Severe: "◆" };
+  const catOf = a => CATS.find(c => a <= c.max) || CATS[5];
+  const base = new Date(D.base + "T00:00:00Z");
+  const dayDate = d => new Date(base.getTime() + d * 864e5);
+  const fmt = (dt, opt) => dt.toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, opt));
+  const fmtLong = s => fmt(new Date(s + "T00:00:00Z"), { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (tag, attrs, text) => { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const svgEl = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  function chip(name) {
+    const c = CATS.find(x => x.name === name);
+    const s = el("span", { class: "chip" });
+    s.style.background = `var(${c.v})`;
+    s.style.color = c.ink === "dark" ? "var(--chip-ink-dark)" : "var(--chip-ink)";
+    s.append(el("span", { class: "ico", "aria-hidden": "true" }, ICON[name]), document.createTextNode(name));
+    return s;
+  }
+
+  // ---- state ----
+  const cities = Object.keys(D.cities).sort();
+  let state = { city: "Delhi", days: 90, persist: false };
+  try { const s = JSON.parse(localStorage.getItem("aqi-demo") || "null"); if (s && D.cities[s.city]) state = Object.assign(state, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem("aqi-demo", JSON.stringify(state)); } catch (e) {} };
+
+  const sel = document.getElementById("city");
+  cities.forEach(c => sel.append(el("option", { value: c }, c)));
+  sel.value = state.city;
+  sel.addEventListener("change", () => { state.city = sel.value; save(); render(); });
+  const rangeBtns = [...document.querySelectorAll("#range button")];
+  rangeBtns.forEach(b => b.addEventListener("click", () => { state.days = +b.dataset.days; save(); render(); }));
+  const pchk = document.getElementById("persist");
+  pchk.checked = state.persist;
+  pchk.addEventListener("change", () => { state.persist = pchk.checked; save(); render(); });
+
+  // overall footer
+  const O = D.overall, ov = document.getElementById("overall");
+  [["Test MAE", `${O.mae} vs ${O.mae_per} persistence`], ["R²", `${O.r2} vs ${O.r2_per}`],
+   ["Category accuracy", `${(O.cat_acc * 100).toFixed(1)}%`], ["Test forecasts", `${O.n.toLocaleString("en-IN")} across ${O.cities} cities`]]
+    .forEach(([k, v]) => { const s = el("span"); s.append(el("b", null, k + ": "), document.createTextNode(v)); ov.append(s); });
+
+  function render() {
+    const C = D.cities[state.city];
+    rangeBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.days === state.days)));
+
+    // hero
+    const N = C.next;
+    document.getElementById("when").textContent = `${state.city} · for ${fmtLong(N.for)}`;
+    document.getElementById("pred").textContent = N.pred;
+    const catBox = document.getElementById("cat"); catBox.replaceChildren(chip(catOf(N.pred).name));
+    const delta = N.pred - N.today;
+    const today = document.getElementById("today"); today.replaceChildren();
+    today.append(document.createTextNode(`Latest bulletin (${fmtLong(N.issued)}): `), el("b", null, String(N.today)),
+      document.createTextNode(` · forecast ${delta >= 0 ? "+" : "−"}${Math.abs(delta)}`));
+    const probs = document.getElementById("probs"); probs.replaceChildren();
+    CATS.forEach(c => {
+      const p = N.proba[c.name] || 0;
+      const row = el("div", { class: "prow" });
+      const bar = el("div", { class: "bar" }); const fill = el("i"); fill.style.width = (p * 100).toFixed(1) + "%"; fill.style.background = `var(${c.v})`; bar.append(fill);
+      row.append(el("span", null, c.name), bar, el("span", { class: "v" }, (p * 100).toFixed(0) + "%"));
+      probs.append(row);
+    });
+
+    // tiles
+    const gain = (1 - C.mae / C.mae_per) * 100;
+    const tiles = document.getElementById("tiles"); tiles.replaceChildren();
+    [["Model error (MAE)", C.mae.toFixed(1), "AQI points, avg per day", ""],
+     ["Persistence error", C.mae_per.toFixed(1), "tomorrow = today baseline", ""],
+     ["Improvement", (gain >= 0 ? "" : "−") + Math.abs(gain).toFixed(1) + "%", gain >= 0 ? "▲ lower error than baseline" : "▼ higher error than baseline", gain >= 0 ? "up" : ""],
+     ["Right category", (C.cat_acc * 100).toFixed(0) + "%", "of test days", ""]]
+      .forEach(([k, v, d, cls]) => { const t = el("div", { class: "tile" }); t.append(el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "d " + cls }, d)); tiles.append(t); });
+
+    // window
+    const last = C.d[C.d.length - 1];
+    const from = state.days ? last - state.days + 1 : C.d[0];
+    const idx = []; for (let i = 0; i < C.d.length; i++) if (C.d[i] >= from) idx.push(i);
+    document.getElementById("ctitle").textContent =
+      `${state.city}: actual vs 1-day-ahead forecast, ${fmt(dayDate(C.d[idx[0]]), { day: "numeric", month: "short", year: "numeric" })} – ${fmt(dayDate(last), { day: "numeric", month: "short", year: "numeric" })}`;
+
+    const series = [{ key: "y", name: "Actual AQI", v: "--s-actual" }, { key: "p", name: "Model forecast", v: "--s-model" }];
+    if (state.persist) series.push({ key: "per", name: "Persistence", v: "--s-persist" });
+    const lg = document.getElementById("legend"); lg.replaceChildren();
+    series.forEach(s => { const sp = el("span"); const i = el("i"); i.style.background = `var(${s.v})`; sp.append(i, document.createTextNode(s.name)); lg.append(sp); });
+
+    drawChart(C, idx, from, last, series);
+    drawTable(C, idx, series);
+  }
+
+  function drawChart(C, idx, from, last, series) {
+    const svg = document.getElementById("svg"), box = document.getElementById("chart"), tip = document.getElementById("tip");
+    svg.replaceChildren();
+    const W = box.clientWidth, H = box.clientHeight, m = { l: 40, r: 64, t: 10, b: 28 };
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    let ymax = 0; idx.forEach(i => series.forEach(s => { ymax = Math.max(ymax, C[s.key][i]); }));
+    ymax = Math.max(100, Math.ceil(ymax * 1.08 / 50) * 50);
+    const x = d => m.l + (last === from ? iw / 2 : (d - from) / (last - from) * iw);
+    const y = v => m.t + ih - v / ymax * ih;
+
+    // grid + y ticks
+    const step = ymax > 300 ? 100 : 50;
+    for (let v = 0; v <= ymax; v += step) {
+      svg.append(svgEl("line", { x1: m.l, x2: m.l + iw, y1: y(v), y2: y(v), stroke: v === 0 ? css("--axis") : css("--grid"), "stroke-width": 1 }));
+      const t = svgEl("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", class: "tick" }); t.textContent = v; svg.append(t);
+    }
+    // category boundaries
+    CATS.slice(0, 5).forEach(c => {
+      if (c.max >= ymax) return;
+      svg.append(svgEl("line", { x1: m.l, x2: m.l + iw, y1: y(c.max), y2: y(c.max), stroke: css("--axis"), "stroke-dasharray": "3 4", "stroke-width": 1 }));
+      const nxt = CATS[CATS.indexOf(c) + 1];
+      const t = svgEl("text", { x: m.l + iw + 6, y: y(c.max) - 3, class: "band" }); t.textContent = nxt.name; svg.append(t);
+    });
+    // x ticks: month starts
+    const d0 = dayDate(from), months = [];
+    for (let dt = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1)); dt <= dayDate(last); dt = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)))
+      months.push(dt);
+    const every = Math.ceil(months.length / Math.max(2, Math.floor(iw / 70)));
+    months.forEach((dt, k) => {
+      if (k % every) return;
+      const d = Math.round((dt - base) / 864e5);
+      const t = svgEl("text", { x: x(d), y: H - 8, "text-anchor": "middle", class: "tick" });
+      t.textContent = fmt(dt, dt.getUTCMonth() === 0 || k === 0 ? { month: "short", year: "numeric" } : { month: "short" }); svg.append(t);
+    });
+    // lines (break on gaps)
+    series.slice().reverse().forEach(s => {
+      let dstr = "", prev = null;
+      idx.forEach(i => { const d = C.d[i]; dstr += (prev === null || d - prev > 1 ? "M" : "L") + x(d).toFixed(1) + "," + y(C[s.key][i]).toFixed(1); prev = d; });
+      svg.append(svgEl("path", { d: dstr, fill: "none", stroke: css(s.v), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    });
+    // hover layer
+    const cross = svgEl("line", { y1: m.t, y2: m.t + ih, stroke: css("--ink-2"), "stroke-width": 1, visibility: "hidden" });
+    svg.append(cross);
+    const dots = series.map(s => { const c = svgEl("circle", { r: 4, fill: css(s.v), stroke: css("--surface"), "stroke-width": 2, visibility: "hidden" }); svg.append(c); return c; });
+    const hit = svgEl("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", tabindex: 0 });
+    svg.append(hit);
+    let cur = idx.length - 1;
+    function show(k) {
+      cur = Math.max(0, Math.min(idx.length - 1, k));
+      const i = idx[cur], d = C.d[i], px = x(d);
+      cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("visibility", "visible");
+      series.forEach((s, j) => { dots[j].setAttribute("cx", px); dots[j].setAttribute("cy", y(C[s.key][i])); dots[j].setAttribute("visibility", "visible"); });
+      tip.replaceChildren(el("div", { class: "dt" }, fmt(dayDate(d), { weekday: "short", day: "numeric", month: "short", year: "numeric" })));
+      series.forEach(s => { const r = el("div", { class: "r" }); const ii = el("i"); ii.style.background = `var(${s.v})`; r.append(ii, el("b", null, String(C[s.key][i])), el("span", null, s.name)); tip.append(r); });
+      const err = C.p[i] - C.y[i];
+      tip.append(el("div", { class: "dt" }, `Model error: ${err > 0 ? "+" : ""}${err} · actual ${catOf(C.y[i]).name}`));
+      tip.hidden = false;
+      const tw = tip.offsetWidth;
+      tip.style.left = (px + 14 + tw > W ? px - 14 - tw : px + 14) + "px";
+      tip.style.top = m.t + 4 + "px";
+    }
+    function hide() { cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); tip.hidden = true; }
+    hit.addEventListener("pointermove", e => {
+      const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+      const dd = from + (px - m.l) / iw * (last - from);
+      let best = 0, bd = Infinity; idx.forEach((i, k) => { const z = Math.abs(C.d[i] - dd); if (z < bd) { bd = z; best = k; } });
+      show(best);
+    });
+    hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("focus", () => show(cur));
+    hit.addEventListener("blur", hide);
+    hit.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); } if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); } });
+  }
+
+  function drawTable(C, idx, series) {
+    const t = document.getElementById("tbl"); t.replaceChildren();
+    const hr = el("tr"); hr.append(el("th", null, "Date")); series.forEach(s => hr.append(el("th", null, s.name))); hr.append(el("th", null, "Model error"), el("th", null, "Actual category"));
+    const th = el("thead"); th.append(hr); t.append(th);
+    const tb = el("tbody");
+    idx.slice().reverse().forEach(i => {
+      const r = el("tr"); r.append(el("td", null, fmt(dayDate(C.d[i]), { day: "numeric", month: "short", year: "numeric" })));
+      series.forEach(s => r.append(el("td", null, String(C[s.key][i]))));
+      const e = C.p[i] - C.y[i]; r.append(el("td", null, (e > 0 ? "+" : "") + e), el("td", null, catOf(C.y[i]).name));
+      tb.append(r);
+    });
+    t.append(tb);
+  }
+
+  render();
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+})();
+</script>
+</body>
+</html>
