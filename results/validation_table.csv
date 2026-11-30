@@ -1,0 +1,7 @@
+,MAE,RMSE,R2,CatAcc,CatMacroF1,Within1Cat,PoorAlert_Recall,PoorAlert_Precision
+B0 Global mean,58.792,71.4061,-0.0543,0.3651,0.0891,0.8383,0.0,0.0
+B1 Persistence (tomorrow = today),22.4222,34.3982,0.7553,0.7057,0.6061,0.9895,0.7023,0.6966
+B2 Climatology (city x month mean),37.3409,52.8794,0.4218,0.5459,0.3655,0.9591,0.566,0.5091
+M1 Ridge regression,21.0545,31.0986,0.8,0.7202,0.5736,0.9936,0.6786,0.7562
+M2 Random forest,20.856,30.9301,0.8022,0.719,0.5461,0.9936,0.6644,0.765
+M3 Gradient boosting (tuned),20.7945,30.7858,0.804,0.7223,0.5456,0.9941,0.6579,0.7718

@@ -1,0 +1,1007 @@
+{
+ "cleaning": {
+  "raw_rows": 543294,
+  "bad_dates": 0,
+  "duplicate_city_date": 0,
+  "aqi_out_of_range": 0,
+  "category_mismatch": 268,
+  "stations_unknown(0)": 140,
+  "clean_rows": 543294,
+  "cities": 328,
+  "date_min": "2015-05-01",
+  "date_max": "2026-10-25"
+ },
+ "coverage": {
+  "2015": 22,
+  "2016": 33,
+  "2017": 54,
+  "2018": 75,
+  "2019": 115,
+  "2020": 135,
+  "2021": 169,
+  "2022": 209,
+  "2023": 271,
+  "2024": 283,
+  "2025": 289,
+  "2026": 309
+ },
+ "category_share_pct": {
+  "Good": 17.72,
+  "Satisfactory": 38.18,
+  "Moderate": 31.35,
+  "Poor": 9.17,
+  "Very Poor": 3.08,
+  "Severe": 0.49
+ },
+ "top15_2024_25": [
+  {
+   "city": "Delhi",
+   "days": 730,
+   "median_aqi": 188.5,
+   "mean_aqi": 204.7,
+   "poor_or_worse_pct": 44.0
+  },
+  {
+   "city": "Gurugram",
+   "days": 699,
+   "median_aqi": 182.0,
+   "mean_aqi": 186.5,
+   "poor_or_worse_pct": 44.6
+  },
+  {
+   "city": "Greater Noida",
+   "days": 729,
+   "median_aqi": 180.0,
+   "mean_aqi": 193.9,
+   "poor_or_worse_pct": 41.0
+  },
+  {
+   "city": "Sri Ganganagar",
+   "days": 671,
+   "median_aqi": 177.0,
+   "mean_aqi": 183.1,
+   "poor_or_worse_pct": 39.3
+  },
+  {
+   "city": "Hajipur",
+   "days": 674,
+   "median_aqi": 161.0,
+   "mean_aqi": 164.2,
+   "poor_or_worse_pct": 32.5
+  },
+  {
+   "city": "Ghaziabad",
+   "days": 730,
+   "median_aqi": 160.0,
+   "mean_aqi": 181.3,
+   "poor_or_worse_pct": 35.9
+  },
+  {
+   "city": "Noida",
+   "days": 730,
+   "median_aqi": 158.0,
+   "mean_aqi": 180.0,
+   "poor_or_worse_pct": 35.3
+  },
+  {
+   "city": "Bhiwadi",
+   "days": 723,
+   "median_aqi": 156.0,
+   "mean_aqi": 167.5,
+   "poor_or_worse_pct": 32.2
+  },
+  {
+   "city": "Baddi",
+   "days": 718,
+   "median_aqi": 151.0,
+   "mean_aqi": 160.8,
+   "poor_or_worse_pct": 25.1
+  },
+  {
+   "city": "Muzaffarnagar",
+   "days": 704,
+   "median_aqi": 150.5,
+   "mean_aqi": 161.1,
+   "poor_or_worse_pct": 31.8
+  },
+  {
+   "city": "Baghpat",
+   "days": 629,
+   "median_aqi": 143.0,
+   "mean_aqi": 156.4,
+   "poor_or_worse_pct": 27.3
+  },
+  {
+   "city": "Singrauli",
+   "days": 640,
+   "median_aqi": 139.0,
+   "mean_aqi": 149.4,
+   "poor_or_worse_pct": 25.5
+  },
+  {
+   "city": "Bikaner",
+   "days": 681,
+   "median_aqi": 138.0,
+   "mean_aqi": 149.1,
+   "poor_or_worse_pct": 20.0
+  },
+  {
+   "city": "Patna",
+   "days": 730,
+   "median_aqi": 137.5,
+   "mean_aqi": 151.1,
+   "poor_or_worse_pct": 27.7
+  },
+  {
+   "city": "Bulandshahr",
+   "days": 724,
+   "median_aqi": 136.0,
+   "mean_aqi": 145.4,
+   "poor_or_worse_pct": 22.7
+  }
+ ],
+ "cleanest5_2024_25": [
+  {
+   "city": "Chikkaballapur",
+   "days": 607,
+   "median_aqi": 48.0,
+   "mean_aqi": 55.5,
+   "poor_or_worse_pct": 0.0
+  },
+  {
+   "city": "Bagalkot",
+   "days": 611,
+   "median_aqi": 46.0,
+   "mean_aqi": 46.8,
+   "poor_or_worse_pct": 0.0
+  },
+  {
+   "city": "Chamarajanagar",
+   "days": 677,
+   "median_aqi": 45.0,
+   "mean_aqi": 44.4,
+   "poor_or_worse_pct": 0.0
+  },
+  {
+   "city": "Cuddalore",
+   "days": 649,
+   "median_aqi": 43.0,
+   "mean_aqi": 54.2,
+   "poor_or_worse_pct": 0.9
+  },
+  {
+   "city": "Madikeri",
+   "days": 703,
+   "median_aqi": 32.0,
+   "mean_aqi": 35.9,
+   "poor_or_worse_pct": 0.0
+  }
+ ],
+ "metro_2024_25": {
+  "Hyderabad": {
+   "median": 78.0,
+   "poor_or_worse_pct": 0.0,
+   "rank": 128
+  },
+  "Delhi": {
+   "median": 188.5,
+   "poor_or_worse_pct": 44.0,
+   "rank": 1
+  },
+  "Bengaluru": {
+   "median": 69.5,
+   "poor_or_worse_pct": 0.0,
+   "rank": 144
+  },
+  "Mumbai": {
+   "median": 77.5,
+   "poor_or_worse_pct": 0.4,
+   "rank": 133
+  },
+  "Chennai": {
+   "median": 69.0,
+   "poor_or_worse_pct": 0.3,
+   "rank": 146
+  },
+  "Kolkata": {
+   "median": 74.0,
+   "poor_or_worse_pct": 9.5,
+   "rank": 140
+  }
+ },
+ "n_ranked_cities": 182,
+ "delhi_month_mean": {
+  "1": 318.0,
+  "2": 246.0,
+  "3": 190.0,
+  "4": 204.0,
+  "5": 199.0,
+  "6": 168.0,
+  "7": 106.0,
+  "8": 99.0,
+  "9": 119.0,
+  "10": 235.0,
+  "11": 351.0,
+  "12": 333.0
+ },
+ "hyd_month_mean": {
+  "1": 119.0,
+  "2": 111.0,
+  "3": 102.0,
+  "4": 93.0,
+  "5": 86.0,
+  "6": 62.0,
+  "7": 50.0,
+  "8": 54.0,
+  "9": 64.0,
+  "10": 95.0,
+  "11": 111.0,
+  "12": 119.0
+ },
+ "prominent_pollutant_pct": {
+  "pp_SO2": 1.9,
+  "pp_NO2": 2.7,
+  "pp_CO": 8.7,
+  "pp_O3": 10.8,
+  "pp_PM25": 34.7,
+  "pp_PM10": 55.4
+ },
+ "acf_lag1": {
+  "Delhi": 0.899,
+  "Hyderabad": 0.838,
+  "Chennai": 0.725
+ },
+ "acf_lag7": {
+  "Delhi": 0.728,
+  "Hyderabad": 0.634,
+  "Chennai": 0.343
+ },
+ "lockdown": {
+  "n_cities": 88,
+  "mean_2019": 144.4,
+  "mean_2020": 89.1,
+  "median_pct_change": -36.8,
+  "boot_ci95_median_pct": [
+   -39.6,
+   -34.5
+  ],
+  "cities_improved": 86,
+  "wilcoxon_W": 3.0,
+  "wilcoxon_p": 4.137349354836964e-16,
+  "paired_t": -15.686,
+  "paired_t_p": 4.31016949352955e-27,
+  "cohens_dz": -1.672,
+  "placebo_2018_vs_2019_n": 53,
+  "placebo_median_pct_change": -3.9,
+  "placebo_wilcoxon_p": 0.031111146965047826
+ },
+ "trend": {
+  "n_cities": 7,
+  "sig_decreasing": 4,
+  "sig_increasing": 0,
+  "median_slope": -3.5,
+  "pre_median": 95.0,
+  "post_median": 106.5,
+  "pre_post_wilcoxon_p": 0.109375,
+  "per_city": [
+   {
+    "city": "Lucknow",
+    "slope_per_year": -14.333,
+    "tau": -0.778,
+    "p": 0.001
+   },
+   {
+    "city": "Kanpur",
+    "slope_per_year": -11.333,
+    "tau": -0.764,
+    "p": 0.002
+   },
+   {
+    "city": "Delhi",
+    "slope_per_year": -8.4,
+    "tau": -0.556,
+    "p": 0.029
+   },
+   {
+    "city": "Chennai",
+    "slope_per_year": -3.5,
+    "tau": -0.422,
+    "p": 0.108
+   },
+   {
+    "city": "Hyderabad",
+    "slope_per_year": -2.0,
+    "tau": -0.494,
+    "p": 0.048
+   },
+   {
+    "city": "Bengaluru",
+    "slope_per_year": -1.0,
+    "tau": -0.2,
+    "p": 0.484
+   },
+   {
+    "city": "Navi Mumbai",
+    "slope_per_year": 3.333,
+    "tau": 0.378,
+    "p": 0.156
+   }
+  ]
+ },
+ "season": {
+  "kruskal_H": 12852.8,
+  "p": 0.0,
+  "epsilon_sq": 0.279,
+  "median_by_season": {
+   "Monsoon": 64.0,
+   "Post-monsoon": 124.0,
+   "Pre-monsoon": 101.0,
+   "Winter": 144.0
+  }
+ },
+ "split": {
+  "train": 121695,
+  "val": 18103,
+  "test": 31686,
+  "cities": 51
+ },
+ "hgb_grid": [
+  {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "max_iter": 600,
+   "val_MAE": 20.795
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 15,
+   "max_iter": 1000,
+   "val_MAE": 20.797
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 31,
+   "max_iter": 1000,
+   "val_MAE": 20.809
+  },
+  {
+   "learning_rate": 0.1,
+   "max_leaf_nodes": 15,
+   "max_iter": 300,
+   "val_MAE": 20.818
+  },
+  {
+   "learning_rate": 0.1,
+   "max_leaf_nodes": 31,
+   "max_iter": 300,
+   "val_MAE": 20.824
+  },
+  {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 31,
+   "max_iter": 600,
+   "val_MAE": 20.867
+  },
+  {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 63,
+   "max_iter": 600,
+   "val_MAE": 20.869
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 63,
+   "max_iter": 1000,
+   "val_MAE": 20.881
+  },
+  {
+   "learning_rate": 0.1,
+   "max_leaf_nodes": 63,
+   "max_iter": 300,
+   "val_MAE": 20.944
+  }
+ ],
+ "validation_table": [
+  {
+   "model": "B0 Global mean",
+   "MAE": 58.792,
+   "RMSE": 71.4061,
+   "R2": -0.0543,
+   "CatAcc": 0.3651,
+   "CatMacroF1": 0.0891,
+   "Within1Cat": 0.8383,
+   "PoorAlert_Recall": 0.0,
+   "PoorAlert_Precision": 0.0
+  },
+  {
+   "model": "B1 Persistence (tomorrow = today)",
+   "MAE": 22.4222,
+   "RMSE": 34.3982,
+   "R2": 0.7553,
+   "CatAcc": 0.7057,
+   "CatMacroF1": 0.6061,
+   "Within1Cat": 0.9895,
+   "PoorAlert_Recall": 0.7023,
+   "PoorAlert_Precision": 0.6966
+  },
+  {
+   "model": "B2 Climatology (city x month mean)",
+   "MAE": 37.3409,
+   "RMSE": 52.8794,
+   "R2": 0.4218,
+   "CatAcc": 0.5459,
+   "CatMacroF1": 0.3655,
+   "Within1Cat": 0.9591,
+   "PoorAlert_Recall": 0.566,
+   "PoorAlert_Precision": 0.5091
+  },
+  {
+   "model": "M1 Ridge regression",
+   "MAE": 21.0545,
+   "RMSE": 31.0986,
+   "R2": 0.8,
+   "CatAcc": 0.7202,
+   "CatMacroF1": 0.5736,
+   "Within1Cat": 0.9936,
+   "PoorAlert_Recall": 0.6786,
+   "PoorAlert_Precision": 0.7562
+  },
+  {
+   "model": "M2 Random forest",
+   "MAE": 20.856,
+   "RMSE": 30.9301,
+   "R2": 0.8022,
+   "CatAcc": 0.719,
+   "CatMacroF1": 0.5461,
+   "Within1Cat": 0.9936,
+   "PoorAlert_Recall": 0.6644,
+   "PoorAlert_Precision": 0.765
+  },
+  {
+   "model": "M3 Gradient boosting (tuned)",
+   "MAE": 20.7945,
+   "RMSE": 30.7858,
+   "R2": 0.804,
+   "CatAcc": 0.7223,
+   "CatMacroF1": 0.5456,
+   "Within1Cat": 0.9941,
+   "PoorAlert_Recall": 0.6579,
+   "PoorAlert_Precision": 0.7718
+  }
+ ],
+ "ablation": [
+  {
+   "variant": "Full model",
+   "n_features": 20,
+   "val_MAE": 20.795,
+   "\u0394MAE vs full": 0.0
+  },
+  {
+   "variant": "\u2212 lags",
+   "n_features": 16,
+   "val_MAE": 22.697,
+   "\u0394MAE vs full": 1.903
+  },
+  {
+   "variant": "\u2212 rolling",
+   "n_features": 16,
+   "val_MAE": 20.979,
+   "\u0394MAE vs full": 0.184
+  },
+  {
+   "variant": "\u2212 calendar",
+   "n_features": 16,
+   "val_MAE": 20.842,
+   "\u0394MAE vs full": 0.048
+  },
+  {
+   "variant": "\u2212 city",
+   "n_features": 19,
+   "val_MAE": 20.85,
+   "\u0394MAE vs full": 0.056
+  },
+  {
+   "variant": "\u2212 pollutant",
+   "n_features": 15,
+   "val_MAE": 20.832,
+   "\u0394MAE vs full": 0.037
+  },
+  {
+   "variant": "\u2212 national",
+   "n_features": 18,
+   "val_MAE": 20.885,
+   "\u0394MAE vs full": 0.09
+  },
+  {
+   "variant": "Only lag1 + calendar",
+   "n_features": 5,
+   "val_MAE": 22.522,
+   "\u0394MAE vs full": 1.728
+  },
+  {
+   "variant": "Only lags + rolling",
+   "n_features": 8,
+   "val_MAE": 21.224,
+   "\u0394MAE vs full": 0.43
+  }
+ ],
+ "classifier_comparison_val": [
+  {
+   "method": "GBM regressor \u2192 binned",
+   "accuracy": 0.7223,
+   "macro_F1": 0.5456,
+   "recall_Severe": 0.0357,
+   "recall_VeryPoor": 0.3421
+  },
+  {
+   "method": "GBM classifier",
+   "accuracy": 0.7224,
+   "macro_F1": 0.5768,
+   "recall_Severe": 0.1071,
+   "recall_VeryPoor": 0.4184
+  },
+  {
+   "method": "GBM classifier (class-balanced)",
+   "accuracy": 0.6944,
+   "macro_F1": 0.6164,
+   "recall_Severe": 0.3929,
+   "recall_VeryPoor": 0.5579
+  },
+  {
+   "method": "Persistence \u2192 binned",
+   "accuracy": 0.7057,
+   "macro_F1": 0.6061,
+   "recall_Severe": 0.3929,
+   "recall_VeryPoor": 0.5053
+  }
+ ],
+ "test_table": [
+  {
+   "model": "B0 Global mean",
+   "MAE": 53.1874,
+   "RMSE": 65.4913,
+   "R2": -0.133,
+   "CatAcc": 0.3739,
+   "CatMacroF1": 0.0907,
+   "Within1Cat": 0.8621,
+   "PoorAlert_Recall": 0.0,
+   "PoorAlert_Precision": 0.0
+  },
+  {
+   "model": "B1 Persistence (tomorrow = today)",
+   "MAE": 19.4841,
+   "RMSE": 30.4487,
+   "R2": 0.7551,
+   "CatAcc": 0.7308,
+   "CatMacroF1": 0.6304,
+   "Within1Cat": 0.9927,
+   "PoorAlert_Recall": 0.6874,
+   "PoorAlert_Precision": 0.6823
+  },
+  {
+   "model": "B2 Climatology (city x month mean)",
+   "MAE": 35.1314,
+   "RMSE": 49.1787,
+   "R2": 0.3611,
+   "CatAcc": 0.5497,
+   "CatMacroF1": 0.3657,
+   "Within1Cat": 0.9673,
+   "PoorAlert_Recall": 0.6023,
+   "PoorAlert_Precision": 0.4115
+  },
+  {
+   "model": "M1 Ridge regression",
+   "MAE": 18.2468,
+   "RMSE": 27.4121,
+   "R2": 0.8015,
+   "CatAcc": 0.7424,
+   "CatMacroF1": 0.5883,
+   "Within1Cat": 0.9961,
+   "PoorAlert_Recall": 0.6291,
+   "PoorAlert_Precision": 0.766
+  },
+  {
+   "model": "M2 Random forest",
+   "MAE": 18.1259,
+   "RMSE": 27.2439,
+   "R2": 0.8039,
+   "CatAcc": 0.7417,
+   "CatMacroF1": 0.5545,
+   "Within1Cat": 0.9961,
+   "PoorAlert_Recall": 0.6074,
+   "PoorAlert_Precision": 0.7804
+  },
+  {
+   "model": "M3 Gradient boosting (tuned)",
+   "MAE": 17.9489,
+   "RMSE": 27.0654,
+   "R2": 0.8065,
+   "CatAcc": 0.7464,
+   "CatMacroF1": 0.5473,
+   "Within1Cat": 0.9964,
+   "PoorAlert_Recall": 0.6082,
+   "PoorAlert_Precision": 0.7877
+  }
+ ],
+ "significance_vs_persistence": {
+  "MAE_gbm": 17.948925985519594,
+  "MAE_persistence": 19.484093921605755,
+  "MAE_reduction_pct": 7.879083021581135,
+  "wilcoxon_p": 1.337156723301844e-84,
+  "block_bootstrap_CI95_MAE_gain": [
+   1.3314030149448528,
+   1.7535067364669255
+  ]
+ },
+ "test_confusion": [
+  [
+   2114,
+   1682,
+   34,
+   0,
+   0,
+   0
+  ],
+  [
+   581,
+   10571,
+   2278,
+   4,
+   0,
+   0
+  ],
+  [
+   7,
+   1669,
+   9753,
+   413,
+   5,
+   0
+  ],
+  [
+   0,
+   31,
+   948,
+   986,
+   69,
+   0
+  ],
+  [
+   0,
+   0,
+   30,
+   226,
+   228,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   3,
+   54,
+   0
+  ]
+ ],
+ "error_by_city_best5": [
+  {
+   "city": "Hyderabad",
+   "MAE": 5.64,
+   "persistence_MAE": 5.95,
+   "mean_AQI": 76.23,
+   "n": 659,
+   "rel_MAE": 0.07
+  },
+  {
+   "city": "Bengaluru",
+   "MAE": 8.45,
+   "persistence_MAE": 8.84,
+   "mean_AQI": 78.31,
+   "n": 659,
+   "rel_MAE": 0.11
+  },
+  {
+   "city": "Mumbai",
+   "MAE": 9.58,
+   "persistence_MAE": 9.86,
+   "mean_AQI": 81.23,
+   "n": 659,
+   "rel_MAE": 0.12
+  },
+  {
+   "city": "Nashik",
+   "MAE": 10.17,
+   "persistence_MAE": 10.58,
+   "mean_AQI": 78.56,
+   "n": 659,
+   "rel_MAE": 0.13
+  },
+  {
+   "city": "Solapur",
+   "MAE": 10.31,
+   "persistence_MAE": 10.82,
+   "mean_AQI": 78.58,
+   "n": 652,
+   "rel_MAE": 0.13
+  }
+ ],
+ "error_by_city_worst5": [
+  {
+   "city": "Ghaziabad",
+   "MAE": 33.16,
+   "persistence_MAE": 34.76,
+   "mean_AQI": 185.36,
+   "n": 659,
+   "rel_MAE": 0.18
+  },
+  {
+   "city": "Noida",
+   "MAE": 33.25,
+   "persistence_MAE": 36.35,
+   "mean_AQI": 175.57,
+   "n": 659,
+   "rel_MAE": 0.19
+  },
+  {
+   "city": "Gurugram",
+   "MAE": 33.51,
+   "persistence_MAE": 35.67,
+   "mean_AQI": 184.68,
+   "n": 612,
+   "rel_MAE": 0.18
+  },
+  {
+   "city": "Mandi Gobindgarh",
+   "MAE": 34.21,
+   "persistence_MAE": 37.75,
+   "mean_AQI": 129.53,
+   "n": 517,
+   "rel_MAE": 0.26
+  },
+  {
+   "city": "Greater Noida",
+   "MAE": 36.67,
+   "persistence_MAE": 41.02,
+   "mean_AQI": 186.36,
+   "n": 657,
+   "rel_MAE": 0.2
+  }
+ ],
+ "error_by_month": [
+  {
+   "target_date": 1,
+   "MAE": 26.59,
+   "persistence_MAE": 29.11,
+   "mean_AQI": 155.56
+  },
+  {
+   "target_date": 2,
+   "MAE": 20.64,
+   "persistence_MAE": 23.18,
+   "mean_AQI": 130.38
+  },
+  {
+   "target_date": 3,
+   "MAE": 19.92,
+   "persistence_MAE": 21.47,
+   "mean_AQI": 115.12
+  },
+  {
+   "target_date": 4,
+   "MAE": 18.65,
+   "persistence_MAE": 21.16,
+   "mean_AQI": 112.23
+  },
+  {
+   "target_date": 5,
+   "MAE": 16.22,
+   "persistence_MAE": 17.84,
+   "mean_AQI": 96.75
+  },
+  {
+   "target_date": 6,
+   "MAE": 13.98,
+   "persistence_MAE": 15.77,
+   "mean_AQI": 86.6
+  },
+  {
+   "target_date": 7,
+   "MAE": 12.28,
+   "persistence_MAE": 13.27,
+   "mean_AQI": 68.33
+  },
+  {
+   "target_date": 8,
+   "MAE": 10.26,
+   "persistence_MAE": 11.2,
+   "mean_AQI": 66.57
+  },
+  {
+   "target_date": 9,
+   "MAE": 12.78,
+   "persistence_MAE": 13.69,
+   "mean_AQI": 73.73
+  },
+  {
+   "target_date": 10,
+   "MAE": 20.88,
+   "persistence_MAE": 21.84,
+   "mean_AQI": 114.92
+  },
+  {
+   "target_date": 11,
+   "MAE": 25.19,
+   "persistence_MAE": 25.88,
+   "mean_AQI": 169.11
+  },
+  {
+   "target_date": 12,
+   "MAE": 24.72,
+   "persistence_MAE": 25.29,
+   "mean_AQI": 171.85
+  }
+ ],
+ "error_by_true_cat": [
+  {
+   "true_cat": "Good",
+   "MAE": 10.72,
+   "n": 3830,
+   "mean_bias": 9.49
+  },
+  {
+   "true_cat": "Satisfactory",
+   "MAE": 12.68,
+   "n": 13434,
+   "mean_bias": 5.39
+  },
+  {
+   "true_cat": "Moderate",
+   "MAE": 20.0,
+   "n": 11847,
+   "mean_bias": -3.28
+  },
+  {
+   "true_cat": "Poor",
+   "MAE": 43.88,
+   "n": 2034,
+   "mean_bias": -34.21
+  },
+  {
+   "true_cat": "Very Poor",
+   "MAE": 55.56,
+   "n": 484,
+   "mean_bias": -51.85
+  },
+  {
+   "true_cat": "Severe",
+   "MAE": 74.77,
+   "n": 57,
+   "mean_bias": -74.77
+  }
+ ],
+ "spearman_cityMAE_vs_meanAQI": {
+  "rho": 0.8599095022624433,
+  "p": 6.408893734407008e-16
+ },
+ "hyderabad_test": {
+  "MAE": 5.64,
+  "persistence_MAE": 5.95,
+  "mean_AQI": 76.23,
+  "n": 659.0,
+  "rel_MAE": 0.07
+ },
+ "jumps": {
+  "share_of_days": 0.015085526731048413,
+  "MAE_on_jumps": 97.52423223870564,
+  "MAE_otherwise": 16.73010400432814
+ },
+ "delhi_diwali_2025": [
+  {
+   "target_date": "2025-10-15",
+   "y": 233.0,
+   "pred": 216.0,
+   "lag1": 211.0
+  },
+  {
+   "target_date": "2025-10-16",
+   "y": 245.0,
+   "pred": 226.0,
+   "lag1": 233.0
+  },
+  {
+   "target_date": "2025-10-17",
+   "y": 254.0,
+   "pred": 228.0,
+   "lag1": 245.0
+  },
+  {
+   "target_date": "2025-10-18",
+   "y": 268.0,
+   "pred": 247.0,
+   "lag1": 254.0
+  },
+  {
+   "target_date": "2025-10-19",
+   "y": 296.0,
+   "pred": 249.0,
+   "lag1": 268.0
+  },
+  {
+   "target_date": "2025-10-20",
+   "y": 345.0,
+   "pred": 265.0,
+   "lag1": 296.0
+  },
+  {
+   "target_date": "2025-10-21",
+   "y": 351.0,
+   "pred": 276.0,
+   "lag1": 345.0
+  },
+  {
+   "target_date": "2025-10-22",
+   "y": 353.0,
+   "pred": 320.0,
+   "lag1": 351.0
+  },
+  {
+   "target_date": "2025-10-23",
+   "y": 305.0,
+   "pred": 331.0,
+   "lag1": 353.0
+  },
+  {
+   "target_date": "2025-10-24",
+   "y": 275.0,
+   "pred": 284.0,
+   "lag1": 305.0
+  },
+  {
+   "target_date": "2025-10-25",
+   "y": 292.0,
+   "pred": 273.0,
+   "lag1": 275.0
+  },
+  {
+   "target_date": "2025-10-26",
+   "y": 309.0,
+   "pred": 293.0,
+   "lag1": 292.0
+  }
+ ],
+ "permutation_importance_top10": {
+  "lag1": 22.079,
+  "roll30_mean": 2.738,
+  "roll7_mean": 1.8,
+  "city": 0.961,
+  "nat_mean": 0.9,
+  "doy_sin": 0.257,
+  "nat_diff1": 0.223,
+  "diff1": 0.179,
+  "lag3": 0.158,
+  "doy_cos": 0.131
+ },
+ "horizons": [
+  {
+   "horizon_days": 1,
+   "GBM_MAE": 17.949,
+   "Persistence_MAE": 19.484,
+   "Climatology_MAE": 35.131,
+   "GBM_CatAcc": 0.746
+  },
+  {
+   "horizon_days": 3,
+   "GBM_MAE": 23.161,
+   "Persistence_MAE": 27.38,
+   "Climatology_MAE": 35.054,
+   "GBM_CatAcc": 0.674
+  },
+  {
+   "horizon_days": 7,
+   "GBM_MAE": 25.294,
+   "Persistence_MAE": 31.258,
+   "Climatology_MAE": 35.082,
+   "GBM_CatAcc": 0.639
+  }
+ ]
+}

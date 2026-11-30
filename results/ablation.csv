@@ -1,0 +1,10 @@
+variant,n_features,val_MAE,ΔMAE vs full
+Full model,20,20.7945,0.0
+− lags,16,22.6974,1.9029
+− rolling,16,20.9789,0.1844
+− calendar,16,20.8425,0.048
+− city,19,20.85,0.0555
+− pollutant,15,20.832,0.0374
+− national,18,20.8845,0.09
+Only lag1 + calendar,5,22.5222,1.7277
+Only lags + rolling,8,21.224,0.4295
