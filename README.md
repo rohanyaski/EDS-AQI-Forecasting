@@ -314,11 +314,13 @@ See [`data/README.md`](data/README.md) for the full schema, the CPCB AQI categor
 
 ## 9. Team contributions
 
-| Member | Roll no. | Contribution |
-|---|---|---|
-| Rohan Yaski | SE24UARI042 | _TODO: e.g. data acquisition and cleaning, EDA, …_ |
-| Nirugonda Havish Goud | SE24UMCS111 | _TODO: e.g. statistical tests, …_ |
-| Adamya Vaid | SE24UMCS044 | _TODO: e.g. forecasting models, ablations, …_ |
+| Member | Roll no. | Contribution | Share |
+|---|---|---|---|
+| Rohan Yaski | SE24UARI042 | Project lead. Data acquisition (sourcing and cloning the UrbanEmissions/CPCB archive), cleaning and validation pipeline (Section 1), forecasting feature engineering including the **national-context features**, time-based train/validation/test design, final test evaluation and significance testing against persistence (Section 4.5), GitHub repository and README. | ~36 % |
+| Nirugonda Havish Goud | SE24UMCS111 | Exploratory data analysis (Section 2: coverage, distributions, city rankings, seasonality heatmap, metro trends, pollutant shares, autocorrelation) and statistical analysis (Section 3: lockdown test with placebo, Theil–Sen / Kendall trend analysis, Kruskal–Wallis seasonal test), and the corresponding figures. | ~32 % |
+| Adamya Vaid | SE24UMCS044 | Baselines and models (Sections 4.1–4.2: Ridge, Random Forest, gradient-boosting grid search), ablation study, classifier vs regressor comparison, error analysis, permutation importance, and the multi-horizon extension (Sections 4.3–4.7). | ~32 % |
+
+All three members jointly wrote the final report and recorded the demonstration video.
 
 ---
 
