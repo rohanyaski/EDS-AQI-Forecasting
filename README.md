@@ -90,7 +90,7 @@ The notebook is organised in the same order as the pipeline:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/EDS-AQI-Forecasting.git
+git clone https://github.com/rohanyaski/EDS-AQI-Forecasting.git
 cd EDS-AQI-Forecasting
 
 # 2. (Optional) create a virtual environment
